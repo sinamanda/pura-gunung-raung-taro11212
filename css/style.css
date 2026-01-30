@@ -1,0 +1,309 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f9fafb;
+  color: #1f2933;
+}
+
+/* ================= NAVBAR ================= */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 2000;
+  transition: 0.4s;
+}
+
+nav.scrolled {
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 18px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 15px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: .4s;
+}
+
+nav.scrolled .logo {
+  opacity: 1;
+  transform: none;
+}
+
+.menu {
+  display: flex;
+  gap: 28px;
+}
+
+.menu a {
+  text-decoration: none;
+  font-size: 14px;
+  color: #fff;
+  position: relative;
+}
+
+nav.scrolled .menu a {
+  color: #1f2933;
+}
+
+.menu a.active {
+  color: #c7a44a;
+  font-weight: 600;
+}
+
+.menu a::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #c7a44a;
+  transition: .3s;
+}
+
+.menu a.active::after,
+.menu a:hover::after {
+  width: 100%;
+}
+
+/* ================= HERO ================= */
+.hero {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.slides,
+.slide {
+  position: absolute;
+  inset: 0;
+}
+
+.slide {
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: 1.2s;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  padding: 0 20px;
+}
+
+.hero-title {
+  font-size: 46px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.hero-subtitle {
+  margin-top: 14px;
+  font-size: 15px;
+  max-width: 600px;
+  opacity: .85;
+}
+
+/* ================= SLIDER DOT ================= */
+.controls {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 3;
+}
+
+.controls span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .5);
+  cursor: pointer;
+}
+
+.controls span.active {
+  background: #fff;
+}
+
+/* ================= SECTION ================= */
+section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 100px 30px;
+}
+
+section h2 {
+  text-align: center;
+  font-size: 32px;
+}
+
+.subtitle {
+  text-align: center;
+  max-width: 700px;
+  margin: 10px auto 50px;
+  color: #64748b;
+}
+
+/* ================= GRID BOX ================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.box {
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .06);
+  transition: .4s;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.box.show {
+  opacity: 1;
+  transform: none;
+}
+
+.box:hover {
+  transform: translateY(-10px);
+}
+
+.box h3 {
+  margin-bottom: 10px;
+}
+
+.box p {
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* ================= STRUCTURE ================= */
+.structure {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.structure-item {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.structure-item.reverse {
+  flex-direction: row-reverse;
+}
+
+.structure-item img {
+  width: 45%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 50% 30% 60% 40%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, .15);
+}
+
+.structure-text h3 {
+  font-size: 22px;
+}
+
+@media(max-width:768px) {
+
+  .structure-item,
+  .structure-item.reverse {
+    flex-direction: column;
+  }
+
+  .structure-item img {
+    width: 100%;
+  }
+}
+
+/* ================= GALLERY ================= */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* ================= LIGHTBOX ================= */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 5000;
+}
+
+#lightbox img {
+  max-width: 80%;
+  max-height: 70vh;
+  border-radius: 20px;
+}
+
+#lightbox p {
+  color: #fff;
+  margin-top: 20px;
+  max-width: 600px;
+  text-align: center;
+}
